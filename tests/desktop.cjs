@@ -49,6 +49,8 @@ async function launch() {
   assert.equal(await app.evaluate(({ app }) => app.getPath('userData')), home)
   page = await app.firstWindow()
   page.setDefaultTimeout(5500)
+  if (process.env.PICHUB_SMALL)
+    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1024, 720))
   page.on('pageerror', (e) => {
     failures.push(e.message)
     console.error(e.message)
@@ -145,10 +147,28 @@ async function check() {
   )
   const target = lib.items.find((i) => i.name === '极光')
   const tile = $('[data-card="' + target.id + '"]')
+  // Narrow windows render only part of the grid. Search the scrollable area like a user.
+  async function pickTarget() {
+    if (!(await tile.count())) {
+      const grid = $('.grid-viewport')
+      await grid.evaluate((el) => (el.scrollTop = 0))
+      for (let step = 0; step < 14 && !(await tile.count()); step++) {
+        await grid.evaluate(
+          (el) =>
+            new Promise((done) => {
+              el.scrollBy(0, el.clientHeight * 0.6)
+              requestAnimationFrame(() => requestAnimationFrame(done))
+            })
+        )
+      }
+    }
+    await tile.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    await tile.click()
+  }
   const disk = await call('path', target.id)
   assert.notEqual(disk, files[2])
   assert.ok(fs.readFileSync(files[2]).equals(fs.readFileSync(disk)))
-  await tile.click()
+  await pickTarget()
   await page.keyboard.press('5')
   await tile.locator('small').waitFor()
   // Screenshot housekeeping only. A disappearing status message must not delay the next action.
@@ -186,8 +206,8 @@ async function check() {
     assert.equal(await $('.grid-viewport').evaluate((el) => el.scrollWidth <= el.clientWidth + 1), true)
   }
   console.log('02 Preview, rename, full-text lookup, saved smart folder and four views')
-  await tile.click()
-  const other = $('[data-card="' + lib.items.find((i) => i.id !== target.id).id + '"]')
+  await pickTarget()
+  const other = $('[data-card]:not([data-card="' + target.id + '"])').first()
   await other.click({ modifiers: ['Shift'] })
   assert.ok((await $('.asset-tile.selected').count()) >= 2)
   await $('.selection-tools').getByText('标签').click()
@@ -202,12 +222,12 @@ async function check() {
     (await state()).items.some((i) => i.tags.includes('设计')),
     false
   )
-  await tile.click()
+  await pickTarget()
   await $('.selection-tools [title="移入废纸篓"]').click()
   await count(11)
   await $('.navrow[title="废纸篓"]').click()
   await count(1)
-  await tile.click()
+  await pickTarget()
   await btn('还原').click()
   await count(0)
   await $('.navrow[title="全部素材"]').click()
@@ -221,7 +241,7 @@ async function check() {
   await shot('duplicates')
   await page.keyboard.press('Escape')
   console.log('03 Multiple selection, tagging, undo, trash restore and worker duplicate detection')
-  await tile.click()
+  await pickTarget()
   await dialogPaths([output])
   await $('.selection-tools').getByText('导出').click()
   await $('.dialog-export select').first().selectOption('convert')
@@ -246,7 +266,7 @@ async function check() {
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark')
   await shot('settings')
   await page.keyboard.press('Escape')
-  await tile.click()
+  await pickTarget()
   await shot('dark')
   await call('reference', target.id)
   const ref = await app
