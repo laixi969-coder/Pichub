@@ -33,8 +33,18 @@ async function launch(executable = currentVersion) {
     executablePath: executable
       ? path.resolve(executable, /\.app$/.test(executable) ? 'Contents/MacOS/PICHUB' : '')
       : require('electron'),
-    args: ['--user-data-dir=' + home, ...(executable ? [] : [path.resolve(__dirname, '..')])],
-    env: { ...process.env, PICHUB_HIDDEN: '1', PICHUB_TEST_HOME: home },
+    args: [
+      '--disable-background-timer-throttling',
+      '--disable-renderer-backgrounding',
+      '--disable-backgrounding-occluded-windows',
+      '--user-data-dir=' + home,
+      ...(executable ? [] : [path.resolve(__dirname, '..')])
+    ],
+    env: {
+      ...process.env,
+      PICHUB_HIDDEN: process.platform === 'win32' && process.env.GITHUB_ACTIONS === 'true' ? '' : '1',
+      PICHUB_TEST_HOME: home
+    },
     timeout: 20000
   })
   page = await app.firstWindow()
@@ -257,7 +267,8 @@ async function more(ids, projects) {
   await page.waitForFunction(
     () => [...document.querySelectorAll('.cmp-pane img')].filter((im) => im.naturalWidth).length === 2
   )
-  if (await $('.toast').isVisible()) await $('.toast').click()
+  // Screenshot housekeeping only. A disappearing status message must not delay the next action.
+  if (process.env.PICHUB_SHOTS) await page.evaluate(() => document.querySelector('.toast')?.click())
   await shot('compare')
   await btn('同步放大').click()
   const transforms = await $('.cmp-pane img').evaluateAll((imgs) => imgs.map((im) => im.style.transform))

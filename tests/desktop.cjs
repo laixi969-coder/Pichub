@@ -31,8 +31,18 @@ const dialogPaths = (files) =>
 async function launch() {
   app = await _electron.launch({
     executablePath,
-    args: ['--user-data-dir=' + home, ...(packaged ? [] : [path.resolve(__dirname, '..')])],
-    env: { ...process.env, PICHUB_HIDDEN: '1', PICHUB_TEST_HOME: home },
+    args: [
+      '--disable-background-timer-throttling',
+      '--disable-renderer-backgrounding',
+      '--disable-backgrounding-occluded-windows',
+      '--user-data-dir=' + home,
+      ...(packaged ? [] : [path.resolve(__dirname, '..')])
+    ],
+    env: {
+      ...process.env,
+      PICHUB_HIDDEN: process.platform === 'win32' && process.env.GITHUB_ACTIONS === 'true' ? '' : '1',
+      PICHUB_TEST_HOME: home
+    },
     timeout: 20000
   })
   assert.equal(await app.evaluate(({ app }) => app.isPackaged), !!packaged)
@@ -141,7 +151,8 @@ async function check() {
   await tile.click()
   await page.keyboard.press('5')
   await tile.locator('small').waitFor()
-  if (await $('.toast').isVisible()) await $('.toast').click()
+  // Screenshot housekeeping only. A disappearing status message must not delay the next action.
+  if (process.env.PICHUB_SHOTS) await page.evaluate(() => document.querySelector('.toast')?.click())
   await shot('library')
   console.log('01 Imported files, verified originals, thumbnail colors, folders, automatic tags, rating')
   await tile.dblclick()
