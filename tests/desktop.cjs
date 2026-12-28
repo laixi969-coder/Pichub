@@ -251,7 +251,7 @@ async function check() {
   await ready()
   const exported = fs.readdirSync(output).find((n) => n.endsWith('.webp'))
   assert.ok(exported)
-  assert.equal((await sharp(path.join(output, exported)).metadata()).width, 120)
+  assert.equal((await sharp(fs.readFileSync(path.join(output, exported))).metadata()).width, 120)
   const backup = await call('backup', null, { dest: output })
   assert.ok(fs.existsSync(path.join(backup, 'catalog.sqlite')))
   const before = await state()

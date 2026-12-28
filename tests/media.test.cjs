@@ -130,3 +130,23 @@ test('Grayscale detection tolerates slight noise but preserves a visible color a
   const accent = await swatches(t, 'accent', (x) => (x < 4 ? [0, 255, 180, 255] : [90, 90, 90, 255]))
   assert.equal(accent.meta.grayscale, false)
 })
+
+test('Replacing a WebP at the same path updates dimensions and preview without a restart', async (t) => {
+  const p = await dir(t)
+  const original = p('source.webp')
+  const preview = p('thumb.jpg')
+  const make = (name, width, background) =>
+    sharp({ create: { width, height: 95, channels: 3, background } })
+      .webp()
+      .toFile(name)
+  await make(original, 120, '#ee0011')
+  const before = await analyze(original, preview)
+  assert.equal(before.width, 120)
+  await make(p('replacement.webp'), 240, '#1133ee')
+  await fs.rename(p('replacement.webp'), original)
+  const after = await analyze(original, preview)
+  assert.equal(after.width, 240)
+  assert.notDeepEqual(after.colors, before.colors)
+  assert.equal((await sharp(await fs.readFile(preview)).metadata()).width, 240)
+  await fs.unlink(original)
+})

@@ -2,7 +2,7 @@
 const fs = require('node:fs')
 const path = require('node:path')
 const crypto = require('node:crypto')
-const sharp = require('sharp')
+const sharp = require('./image-engine.cjs')
 const endpoint = 'http://127.0.0.1:11434'
 const filesByLibrary = new WeakMap()
 const vectorsByLibrary = new WeakMap()

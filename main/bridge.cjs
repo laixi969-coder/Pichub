@@ -2,7 +2,7 @@
 
 const http = require('node:http')
 const { timingSafeEqual, createHash } = require('node:crypto')
-const sharp = require('sharp')
+const sharp = require('./image-engine.cjs')
 
 const IMAGE_LIMIT = 12 * 1024 * 1024
 const BODY_LIMIT = 4 * Math.ceil(IMAGE_LIMIT / 3) + 64 * 1024

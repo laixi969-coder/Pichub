@@ -697,7 +697,7 @@ class Library {
     this.get(id)
     const tmp = preview(this.root, randomUUID())
     try {
-      const jpg = await require('sharp')(bytes, { limitInputPixels: 100_000_000 })
+      const jpg = await require('./image-engine.cjs')(bytes, { limitInputPixels: 100_000_000 })
         .autoOrient()
         .resize(640, 640, { fit: 'inside', withoutEnlargement: true })
         .flatten({ background: '#ffffff' })

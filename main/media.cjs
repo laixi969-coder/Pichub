@@ -1,6 +1,6 @@
 'use strict'
 
-const sharp = require('sharp')
+const sharp = require('./image-engine.cjs')
 const exifr = require('exifr')
 const fs = require('node:fs/promises')
 const path = require('node:path')

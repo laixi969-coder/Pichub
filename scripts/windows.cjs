@@ -301,6 +301,7 @@ async function run() {
     if (nativeCheck) {
       const env = { ...process.env, PICHUB_EXECUTABLE: path.join(app, 'PICHUB.exe') }
       for (const test of ['boundaries', 'desktop', 'journey']) {
+        console.log('Windows x64 · ' + test)
         execFileSync(process.execPath, [project('tests/' + test + '.cjs')], {
           env,
           stdio: 'inherit',
