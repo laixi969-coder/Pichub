@@ -516,7 +516,7 @@ async function smoke() {
     await app?.close().catch(() => {})
     lib?.close()
     nextLibrary?.close()
-    fs.rmSync(temporary, { recursive: true, force: true })
+    await fs.promises.rm(temporary, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
   }
 }
 smoke().catch((error) => {

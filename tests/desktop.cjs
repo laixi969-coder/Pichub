@@ -514,5 +514,5 @@ check()
   })
   .finally(async () => {
     if (app) await app.close().catch(() => {})
-    fs.rmSync(temp, { recursive: true, force: true })
+    await fs.promises.rm(temp, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 })
   })
