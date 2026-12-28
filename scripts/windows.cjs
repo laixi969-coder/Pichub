@@ -120,9 +120,11 @@ function installProductionDeps(stage) {
 }
 
 function checkArchive(archive) {
-  const readJSON = (rel) => JSON.parse(asar.extractFile(archive, rel))
+  // The ASAR reader splits nested directories using the host platform separator.
+  const readJSON = (rel) => JSON.parse(asar.extractFile(archive, path.normalize(rel)))
+  const stat = (rel) => asar.statFile(archive, path.normalize(rel))
   assert.equal(readJSON('package.json').main, main)
-  for (const rel of [main, 'main/preload.cjs', ...requiredUI]) assert(asar.statFile(archive, rel).size > 0, rel)
+  for (const rel of [main, 'main/preload.cjs', ...requiredUI]) assert(stat(rel).size > 0, rel)
   for (const [dep, expected] of Object.entries(dependencies)) {
     assert.equal(readJSON('node_modules/' + dep + '/package.json').version, expected, dep)
   }
@@ -137,7 +139,7 @@ function checkArchive(archive) {
   for (const f of libs) {
     const buf = fs.readFileSync(path.join(dir, f))
     assert.equal(buf.readUInt16LE(buf.readUInt32LE(0x3c) + 4), 0x8664, f + ' 不是 x64')
-    assert(asar.statFile(archive, sharp + '/lib/' + f).unpacked)
+    assert(stat(sharp + '/lib/' + f).unpacked)
   }
   assert(!asar.listPackage(archive).some((p) => p.includes('sharp-darwin') || p.includes('sharp-linux')))
   console.log('ASAR 与 Windows x64 依赖检查通过 · ' + libs.join(', '))
