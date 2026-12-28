@@ -1,0 +1,558 @@
+.phv-shell {
+  position: fixed;
+  inset: 46px 0 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    13px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  user-select: none;
+  isolation: isolate;
+}
+.phv-shell * {
+  box-sizing: border-box;
+}
+.phv-header,
+.phv-tools,
+.phv-annotate,
+.phv-tip,
+.phv-markers,
+.phv-slidenav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.phv-header {
+  flex: 0 0 44px;
+  min-width: 0;
+  background: var(--surface);
+  padding: 0 13px;
+  border-bottom: 1px solid var(--line);
+}
+.phv-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+  padding: 0 8px;
+  cursor: grab;
+}
+.phv-name strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 550;
+}
+.phv-name span,
+.phv-count,
+.phv-tools > span,
+.phv-slidenav > span {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.phv-name span {
+  max-width: 70px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 10px;
+}
+.phv-name svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.phv-shell .phv-btn,
+.phv-shell .phv-primary,
+.phv-shell .phv-mark,
+.phv-shell .phv-wave {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1.35;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  color: inherit;
+}
+.phv-shell .phv-btn,
+.phv-shell .phv-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 29px;
+  min-width: 29px;
+  flex-shrink: 0;
+  padding: 0 7px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+}
+.phv-shell .phv-btn {
+  color: var(--text);
+}
+.phv-shell .phv-btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+.phv-shell .phv-btn.on {
+  color: var(--accent);
+  background: var(--soft);
+}
+.phv-shell .phv-primary {
+  padding: 0 11px;
+  color: white;
+  background: var(--button, var(--accent));
+}
+.phv-shell .phv-btn:disabled,
+.phv-shell .phv-primary:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.phv-shell .phv-btn:focus-visible,
+.phv-primary:focus-visible,
+.phv-mark:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.phv-header i,
+.phv-tools i {
+  display: block;
+  height: 16px;
+  border-left: 1px solid var(--line);
+  margin: 0 4px;
+}
+.phv-shell input[type='range'] {
+  accent-color: var(--accent);
+  padding: 0 3px;
+  cursor: pointer;
+  box-shadow: none;
+  max-width: 140px;
+  min-width: 0;
+}
+.phv-shell .phv-opacity {
+  width: clamp(50px, 9vw, 114px);
+  margin-right: 5px;
+}
+.phv-center {
+  flex: 1;
+  display: flex;
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+.phv-side {
+  flex: 0 0 274px;
+  min-width: 0;
+  overflow: hidden;
+  border-left: 1px solid var(--line);
+}
+.phv-shell .phv-viewport {
+  display: flex;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  width: auto;
+  padding: 0;
+  margin: 0;
+}
+.phv-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px;
+  min-width: 0;
+  text-align: center;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.phv-empty strong {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--text);
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.phv-empty span {
+  user-select: text;
+  max-width: min(92%, 620px);
+  max-height: 90px;
+  overflow: auto;
+}
+.phv-empty .phv-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0 13px;
+  height: 32px;
+}
+.phv-document,
+.phv-image,
+.phv-player {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+.phv-document > textarea {
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px 6%;
+  font:
+    16px/1.7 system-ui,
+    sans-serif;
+  outline: none;
+  box-shadow: none;
+  border: none;
+  resize: none;
+  flex: 1;
+  user-select: text;
+  word-break: break-word;
+}
+.phv-pdf {
+  border: none;
+  display: block;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+.phv-tools {
+  min-height: 45px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  gap: 3px;
+  justify-content: safe center;
+  padding: 6px 10px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.phv-tools > span,
+.phv-tip > span {
+  margin: 0 5px;
+}
+.phv-tip select,
+.phv-tools select {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  height: 27px;
+  min-width: 64px;
+  outline: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.phv-document > .phv-tools {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.phv-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: grab;
+}
+.phv-canvas.dragging {
+  cursor: grabbing;
+}
+.phv-tool-crop,
+.phv-tool-note,
+.phv-tool-color,
+.phv-tool-crop.dragging,
+.phv-tool-note.dragging {
+  cursor: crosshair;
+}
+.phv-back-auto {
+  background: color-mix(in srgb, var(--panel) 85%, var(--line));
+}
+.phv-back-dark {
+  background: #15161a;
+}
+.phv-back-light {
+  background: white;
+}
+.phv-back-checker {
+  background-color: var(--bg);
+  background-image: conic-gradient(var(--line) 25%, transparent 0 50%, var(--line) 0 75%, transparent 0);
+  background-size: 20px 20px;
+}
+.phv-back-chip {
+  width: 15px;
+  height: 15px;
+  display: block;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background-size: 8px 8px;
+}
+.phv-plane,
+.phv-plane > img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  max-width: none;
+  max-height: none;
+}
+.phv-plane > img {
+  display: block;
+  object-fit: fill;
+  -webkit-user-drag: none;
+  transform-origin: 50% 50%;
+}
+.phv-plane .phv-mark,
+.phv-plane .phv-selection {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 1px;
+  background: rgba(244, 175, 41, 0.07);
+  border: 1.5px solid #ffb62d;
+  box-shadow: 0 0 0 1px #181a2526;
+}
+.phv-plane .phv-mark b {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  font: 600 10px/18px system-ui;
+  color: #302000;
+  background: #ffbd3b;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 1px 1px 5px;
+  padding: 0 3px;
+}
+.phv-plane .phv-mark:hover {
+  background: rgba(255, 185, 42, 0.19);
+}
+.phv-plane .phv-selection {
+  border-style: dashed;
+  pointer-events: none;
+}
+.phv-plane .phv-crop {
+  box-shadow: 0 0 0 100000px rgba(8, 10, 18, 0.61);
+  border: 1px solid #fff;
+  background: transparent;
+}
+.phv-crop:before,
+.phv-crop:after {
+  position: absolute;
+  content: '';
+  inset: 0 33.333%;
+  border-inline: 1px solid #ffffff78;
+}
+.phv-crop:after {
+  inset: 33.333% 0;
+  border-inline: 0;
+  border-block: 1px solid #ffffff78;
+}
+.phv-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.phv-tip,
+.phv-annotate,
+.phv-slidenav {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 95%;
+  bottom: 58px;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px #10132823;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.phv-tip:has(> span:only-child) {
+  padding: 8px 12px;
+}
+.phv-tip .phv-color {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 0;
+}
+.phv-annotate {
+  width: 400px;
+}
+.phv-annotate input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  user-select: text;
+  padding: 4px;
+}
+.phv-annotate span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.phv-media {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+.phv-video {
+  background: #0d0d10;
+}
+.phv-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.phv-media audio {
+  width: min(82%, 700px);
+  height: 52px;
+  flex-shrink: 0;
+}
+.phv-audio {
+  padding: 16px;
+  flex-direction: column;
+  gap: 17px;
+  justify-content: safe center;
+  background: linear-gradient(0deg, var(--panel), var(--bg));
+}
+.phv-audio img {
+  max-height: 34%;
+  max-width: 60%;
+  border-radius: 10px;
+  object-fit: contain;
+  box-shadow: 0 3px 18px #0002;
+}
+.phv-audio svg,
+.phv-audio span {
+  color: var(--muted);
+}
+.phv-audio strong {
+  font-weight: 600;
+  font-size: 16px;
+  max-width: 90%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.phv-shell .phv-wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1px;
+  min-height: 50px;
+  width: min(82%, 690px);
+  height: 90px;
+}
+.phv-wave span {
+  width: 100%;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 25%, var(--line));
+}
+.phv-wave .phv-played {
+  background: var(--accent);
+}
+.phv-markers {
+  background: var(--panel);
+  overflow: auto;
+  padding: 4px 8px;
+  scrollbar-width: thin;
+}
+.phv-markers .phv-btn {
+  display: block;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--accent);
+}
+.phv-player .phv-annotate {
+  bottom: 98px;
+}
+.phv-slides .phv-slidenav {
+  left: auto;
+  bottom: auto;
+  right: 12px;
+  top: 10px;
+  transform: none;
+  opacity: 0.18;
+}
+.phv-slides .phv-slidenav:hover,
+.phv-slides .phv-slidenav:focus-within {
+  opacity: 1;
+}
+.phv-slides .phv-image .phv-tools,
+.phv-slides .phv-player .phv-tools {
+  display: none;
+}
+.phv-slides .phv-canvas {
+  background: #0a0a0b;
+}
+@media (max-width: 730px) {
+  .phv-center .phv-side {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 4;
+    width: 260px;
+    box-shadow: -6px 0 20px #0001;
+  }
+  .phv-name span,
+  .phv-name svg {
+    display: none;
+  }
+  .phv-header {
+    gap: 1px;
+    padding: 0 7px;
+  }
+  .phv-header .phv-btn {
+    padding: 0 4px;
+    min-width: 24px;
+  }
+}

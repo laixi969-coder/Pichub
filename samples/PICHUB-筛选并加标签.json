@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "name": "标记高清图片",
+  "description": "仅选出宽度至少 1600 像素的 JPG、PNG 或 WebP 图片。确认后添加标签。",
+  "filter": { "ext": "jpg,jpeg,png,webp", "width": 1600 },
+  "actions": { "addTags": ["高清", "待选"] }
+}

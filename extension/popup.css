@@ -1,0 +1,362 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #1a2435;
+  --line: #dae0e9;
+  --panel: #f1f4fa;
+  --sub: #59677f;
+  --accent: #6352e7;
+  --error: #ae4039;
+}
+body {
+  width: 420px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    13px/1.5 -apple-system,
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+footer,
+.tools,
+nav,
+#pairForm,
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header,
+footer {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+  justify-content: space-between;
+}
+header b {
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+.logo {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+#lib {
+  color: var(--sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+  flex: 1;
+}
+#panel,
+#pair {
+  padding: 12px 16px;
+}
+#pair {
+  padding-bottom: 22px;
+}
+h1 {
+  font-size: 18px;
+  letter-spacing: -0.4px;
+  margin: 6px 0;
+}
+p {
+  margin: 7px 0 12px;
+  color: var(--sub);
+}
+button,
+select,
+input {
+  height: 32px;
+  font: inherit;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 500;
+}
+button:hover {
+  color: var(--accent);
+  background: var(--panel);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#quick {
+  color: var(--accent);
+  font-size: 12px;
+}
+#quick[aria-pressed='true'] {
+  background: var(--panel);
+  border-color: var(--accent);
+}
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0 17px;
+  font-weight: 600;
+}
+#settings,
+#forget,
+#refreshFolders,
+#clearRecent,
+#all {
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  padding: 2px;
+}
+.reset,
+.finder,
+.destination,
+.shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.reset {
+  margin-top: 12px;
+  justify-content: space-between;
+}
+#refreshFolders {
+  font-size: 12px;
+  color: var(--sub);
+}
+input,
+select,
+nav button,
+#status {
+  flex: 1;
+}
+nav {
+  background: var(--panel);
+  padding: 3px;
+  border-radius: 9px;
+  gap: 3px;
+}
+nav button {
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  height: 28px;
+}
+nav .current {
+  background: var(--bg);
+  box-shadow: 0 1px 3px #13264518;
+  color: var(--text);
+}
+.tools {
+  margin: 10px 0;
+  font-size: 12px;
+  gap: 10px;
+}
+.tools input {
+  width: 57px;
+  padding: 4px;
+  height: 29px;
+}
+.tools label {
+  gap: 4px;
+}
+.tools select {
+  height: 29px;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  gap: 6px;
+  overflow: auto;
+  max-height: 184px;
+}
+#grid:empty {
+  display: block;
+  color: var(--sub);
+  padding: 25px 0;
+  text-align: center;
+}
+#grid:empty:before {
+  content: '未发现匹配图片，可改用框选或整页截图';
+}
+.tile {
+  padding: 0;
+  height: 89px;
+  overflow: hidden;
+  position: relative;
+  background: var(--panel);
+  border: 2px solid transparent;
+}
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tile small {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #0b1327ba;
+  color: #fff;
+  padding: 1px 4px;
+  font-size: 10px;
+  border-radius: 0 5px 0 0;
+}
+.tile[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.tile[aria-pressed='true']:after {
+  content: '✓';
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  color: white;
+  background: var(--accent);
+  border-radius: 20px;
+  width: 19px;
+  height: 19px;
+}
+#preview {
+  text-align: center;
+  margin: 10px auto;
+}
+#canvas {
+  max-width: 100%;
+  max-height: 175px;
+  background: var(--panel);
+  touch-action: none;
+  display: block;
+  margin: auto;
+}
+#cropHint {
+  font-size: 12px;
+  margin: 4px 0;
+}
+#details {
+  margin-top: 12px;
+  display: grid;
+  gap: 7px;
+}
+#details label {
+  color: var(--sub);
+  gap: 13px;
+}
+.destination label {
+  margin-right: 7px;
+}
+.destination button {
+  font-size: 12px;
+}
+#inbox[aria-pressed='true'],
+.shortcuts button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--panel);
+  border-color: var(--accent);
+}
+.shortcuts {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+.shortcuts span {
+  flex: none;
+  width: 35px;
+}
+.shortcuts button {
+  flex: none;
+  max-width: 200px;
+  padding: 1px 8px;
+  height: 24px;
+  border-radius: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--panel);
+  border-color: transparent;
+}
+.shortcuts button:hover {
+  border-color: var(--accent);
+}
+#folderPicker {
+  width: 390px;
+  max-height: calc(100vh - 32px);
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px #15123122;
+}
+#folderPicker[open] {
+  display: flex;
+  flex-direction: column;
+}
+#folderPicker::backdrop {
+  background: #12162b55;
+}
+#matchCount {
+  font-size: 12px;
+  color: var(--sub);
+  margin: 8px 0;
+}
+#matches {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#matches button {
+  display: block;
+  padding: 7px 8px;
+  text-align: left;
+  width: 100%;
+  height: auto;
+  border: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#matches button[aria-pressed='true'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+#status {
+  font-size: 12px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+  max-height: 54px;
+  overflow: auto;
+}
+#status.error {
+  color: var(--error);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #20222a;
+    --text: #f4f5fa;
+    --line: #41434c;
+    --panel: #30323a;
+    --sub: #b8c1d0;
+    --accent: #9386ff;
+    --error: #ff9980;
+  }
+}

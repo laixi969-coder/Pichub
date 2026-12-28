@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "PICHUB 素材采集",
+  "description": "把当前网页的图片、截图和书签保存到本机 PICHUB 资源库。",
+  "version": "1.1.1",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "transfer.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "收藏到 PICHUB",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon-16.png",
+      "32": "icon-32.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "打开 PICHUB 采集面板"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "local-clipper@pichub.invalid",
+      "strict_min_version": "126.0"
+    }
+  },
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}

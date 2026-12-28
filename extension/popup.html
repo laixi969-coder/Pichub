@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <title>PICHUB 素材采集</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="transfer.js"></script>
+  <script defer src="quick.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header><img class="logo" width="26" height="26" src="icon-48.png" alt=""><b>PICHUB</b>
+    <span id="lib">连接本机…</span>
+    <button id="refreshFolders" hidden title="重新读取当前库与分类">刷新分类</button>
+    <button id="settings">设置</button>
+  </header>
+  <section id="pair" hidden>
+    <h1>连接你的电脑</h1>
+    <p>在 PICHUB 设置中启用浏览器采集，复制配对码并粘贴到这里。仅保存在本浏览器。</p>
+    <form id="pairForm">
+      <input id="token" type="password" autocomplete="off" aria-label="配对码" placeholder="粘贴配对码" required>
+      <button class="primary">连接</button>
+    </form>
+    <div class="reset">
+      <button id="clearRecent" hidden>清除分类和标签偏好</button>
+      <button id="forget" hidden>清除本地配对</button>
+    </div>
+  </section>
+  <main id="panel" hidden>
+    <nav>
+      <button data-mode="batch">图片</button><button data-mode="mark">书签</button>
+      <button data-mode="shot">可视区</button><button data-mode="crop">框选</button>
+      <button data-mode="full">整页</button>
+    </nav>
+    <section id="images">
+      <div class="tools">
+        <label>宽 ≥ <input id="minW" type="number" min="0" placeholder="0"></label>
+        <label>高 ≥ <input id="minH" type="number" min="0" placeholder="0"></label>
+        <select id="type" aria-label="格式"><option value="">所有格式</option></select>
+        <button id="all">全选</button>
+      </div>
+      <div id="grid"></div>
+    </section>
+    <section id="preview" hidden>
+      <canvas id="canvas"></canvas>
+      <p id="cropHint" hidden>直接在预览上拖动选择区域，可重新框选。</p>
+    </section>
+    <section id="details">
+      <label id="titleRow" hidden>名称<input id="title" maxlength="180"></label>
+      <div class="destination">
+        <label for="folder">分类</label>
+        <select id="folder"><option value="">待整理</option></select>
+        <button id="searchFolders" aria-haspopup="dialog" title="搜索完整分类路径">搜索</button>
+        <button id="inbox" title="不指定分类，直接保存至待整理">待整理</button>
+      </div>
+      <div id="recentFolders" class="shortcuts" aria-label="常用和最近分类" hidden></div>
+      <label>标签<input id="tags" maxlength="500" placeholder="以逗号分隔"></label>
+      <div id="recentTags" class="shortcuts" aria-label="近期标签" hidden></div>
+      <label>备注<input id="note" maxlength="1600" placeholder="可选"></label>
+    </section>
+  </main>
+  <footer><div id="status" role="status"></div>
+    <button id="quick" title="按 Alt 或 Option 点击图片，或拖到右下角。套用当前分类、标签和备注。" hidden>在本页快速采集</button>
+    <button id="save" class="primary" hidden>保存</button>
+  </footer>
+  <dialog id="folderPicker" aria-label="搜索分类">
+    <div class="finder">
+      <input type="search" id="folderQuery" aria-label="搜索完整分类路径" placeholder="搜索完整路径，可用空格分隔关键词" autofocus>
+      <button id="closePicker">取消</button>
+    </div>
+    <div id="matchCount" role="status"></div>
+    <div id="matches"></div>
+  </dialog>
+</body>
+</html>
